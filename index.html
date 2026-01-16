@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainBox</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      background: #F4EEE5;
+      color: #1F1F1F;
+      padding: 0;
+    }
+
+
+    /* HERO SECTION */
+    .hero-page {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      gap: 16px;
+    }
+
+    .hero-title {
+      font-size: 72px;
+      color: #1F1F1F;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .hero-subtitle {
+      font-size: 26px;
+      font-family: 'Inter', sans-serif;
+   font-weight: 400;
+      color: #262626;
+      margin-bottom: 30px;
+    }
+
+.hero-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  padding: 12px 28px;
+  font-size: 18px;
+  color: #ffffff;
+  background: #141414; 
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hero-btn:hover {
+  background: #141414; 
+  transform: scale(1.03);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hero-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(20, 20, 20, 0.4);
+}
+
+.create,
+.app-page h1 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+.app-page {
+  display: none;
+  min-height: 100vh;
+  padding: 20px;
+  background: #F4EEE5; 
+}
+
+.create {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1F1F1F; 
+}
+
+.note-input {
+  width: 100%;
+  max-width: 600px;
+  height: 300px;
+  margin: auto;
+  border: 1px solid #E7E7E7;
+  padding: 15px;
+  border-radius: 8px;
+  background: #FFFFFF; 
+}
+
+.note-input input,
+.note-input textarea {
+  width: 100%;
+  border: 1px solid #E7E7E7;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #1F1F1F;
+  transition: border 0.2s;
+}
+
+.note-input input::placeholder,
+.note-input textarea::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+.note-input textarea {
+  height: 180px;
+  resize: none;
+  color: #6B6B6B;
+}
+
+.note-input input:focus,
+.note-input textarea:focus {
+  outline: none;
+  border-color: #3A86FF;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 10px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  background: #3A86FF;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.save-btn:hover {
+  background: #2F6FCB;
+  transform: scale(1.02);
+}
+
+.notes-list {
+  max-width: 600px;
+  margin: 25px auto 0;
+}
+
+.note-item h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+.note-item {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  align-items: center;
+  border: 1px solid #E7E7E7;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px; 
+  background: #FFFFFF; 
+ 
+}
+
+.note-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.note-item h3 {
+  margin: 0 0 5px;
+  font-size: 20px;
+  color: #1F1F1F;
+}
+
+.note-item p,
+textarea,
+input {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+}
+
+
+.note-item p {
+  margin: 0;
+  font-size: 14px;
+  color: #6B6B6B;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.delete-btn {
+  background: #E63946; 
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.delete-btn:hover {
+  background: #C62F3F;
+  transform: scale(1.05);
+}
+
+#detailPage {
+  display: none;
+  padding: 20px;
+  background: #F4EEE5; 
+ 
+}
+
+#backBtn {
+  background: #E7E7E7;
+  padding: 8px 16px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#backBtn:hover {
+  background: #dcdcdc;
+  transform: scale(1.02);
+}
+
+#detailPage > div {
+  max-width: auto;
+  margin: 20px auto;
+}
+
+#detailTitle {
+  width: 100%;
+  padding: 10px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  border: 1px solid #E7E7E7;
+  border-radius: 6px;
+  transition: border 0.2s;
+}
+
+#detailTitle:focus {
+  outline: none;
+  border-color: #3A86FF;
+}
+
+#detailText {
+  width: 100%;
+  height: 200px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 15px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #E7E7E7;
+  border-radius: 6px;
+  transition: border 0.2s;
+  resize: none;
+}
+
+#detailText:focus {
+  outline: none;
+  border-color: #3A86FF;
+  height: 450px;
+}
+
+#saveEditBtn {
+  margin-top: 20px;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  padding: 12px;
+  background: #3A86FF;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#saveEditBtn:hover {
+  background: #2F6FCB;
+  transform: scale(1.02);
+}
+  </style>
+</head>
+
+<body>
+  <!-- HERO -->
+  <div class="hero-page" id="heroPage">
+    <h1 class="hero-title">BrainBox</h1>
+    <p class="hero-subtitle">Capture your thoughts, organize your day, and never forget ideas.</p>
+    <button class="hero-btn" id="startBtn">Start Writing</button>
+  </div>
+
+  <!-- NOTES APP -->
+  <div class="app-page" id="appPage">
+
+    <h1 class="create">Create Notes</h1>
+
+    <div class="note-input">
+      <input type="text" id="titleInput" placeholder="Title...">
+      <textarea id="textInput" placeholder="Write something..."></textarea>
+      <button class="save-btn" id="saveBtn">Save</button>
+    </div>
+
+     <h1 style="margin-top: 43px; text-align: center;
+  color: #1F1F1F;">Your Notes</h1>
+
+    <div class="notes-list" id="notesList"></div>
+  </div>
+
+ <div id="detailPage" style="display:none;">
+
+  <button id="backBtn">
+    ← Back
+  </button>
+
+  <div style="margin-top:20px;">
+    <input id="detailTitle" type="text">
+    <textarea id="detailText"></textarea>
+  </div>
+  <button id="saveEditBtn">
+    Save Changes
+  </button>
+
+</div>
+
+
+  <script src="./index.js"></script>
+</body>
+</html>
